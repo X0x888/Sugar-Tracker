@@ -6,6 +6,12 @@ in its update banner.
 This is the user-facing summary. It is generated from the extension’s own
 release copy — run `npm run build:release-notes` to refresh it.
 
+## 1.18.0
+
+**New features**
+
+Shop anywhere worldwide with 1-click site activation (UK/EU tables, US/Canada Nutrition Facts with Sodium mg & Added Sugars, AU/NZ kJ-to-kcal, and Schema.org), plus Chrome Side Panel docking and 5 free Health Modes including Custom thresholds. Tooltips now show sugar teaspoon equivalents, artificial sweetener alerts, non-truncating lowest-in-aisle swaps, single-item Refresh, and a Compare button feeding a 4-item side-by-side Compare Tray alongside Low-only & Dim aisle filters. Switch on-page badges between Per 100g/ml and Per serving or Salt (g) and Sodium (mg), search cached products offline from Chrome’s address bar ("st"), and enjoy unified dark mode and keyboard navigation.
+
 ## 1.17.0
 
 **Polish & UX**
@@ -46,13 +52,13 @@ Listing-page reliability pass on the v1.13.1 CSP fix — three residual sources 
 
 **Bug fixes**
 
-CSP `connect-src` directive now lists every grocer host the service worker fetches from. A regression in v1.13.0 had silently blocked all background fetches with "Failed to fetch" across every supported grocer.
+CSP `connect-src` directive now lists every grocer host the service worker fetches from, fixing a restriction that silently blocked background fetches with "Failed to fetch" across supported grocers.
 
 ## 1.13.0
 
 **Audit pass**
 
-Live-DOM audit pass against all 7 grocers — selectors refreshed where retailers had renamed data-test → data-testid or migrated to CSS-module class names. Adds a daily live-site check workflow so layout changes surface within a day.
+Live-DOM audit pass against supported grocers — selectors refreshed where retailers had renamed data-test → data-testid or migrated to CSS-module class names. Adds a daily live-site check workflow so layout changes surface within a day.
 
 ## 1.12.0
 
@@ -64,7 +70,7 @@ Cleanup hygiene + ship-readiness pass: lint and type-check tightened, bundle-siz
 
 **New features**
 
-Daily local maintenance sweep (`alarms` permission) trims the cache and writes a fresh diagnostics ring snapshot. New diagnostics ring buffer surfaces the last 50 events for the "Copy diagnostics" footer button — the bug-report turnaround should be much faster.
+Daily local maintenance sweep (`alarms` permission) prunes stale selector-health and diagnostics-ring entries automatically. New diagnostics ring buffer surfaces the last 50 events for the "Copy diagnostics" footer button — making bug reports faster to triage.
 
 ## 1.10.0
 
@@ -76,7 +82,7 @@ Color-theme picker: Okabe-Ito (colorblind-safe default), Traffic Light, Deuteran
 
 **Audit pass**
 
-A 19-wave next-level pass: tighter architecture, sharper diagnostics, distinct fetch-failed badge icon, goal-preset quick-select, and a refreshed welcome page.
+Quality and usability pass: tighter architecture, sharper diagnostics, distinct fetch-failed badge icon, goal-preset quick-select, and a refreshed welcome page.
 
 ## 1.8.0
 

@@ -1,277 +1,340 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - Sugar Tracker UK Grocers</title>
-  <style>
-    :root {
-      --primary: #94abf2;
-      --text: #333;
-      --bg: #fff;
-      --border: #e5e7eb;
-    }
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.6;
-      color: var(--text);
-      background: var(--bg);
-      padding: 20px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
-    }
-    header h1 {
-      color: var(--primary);
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
-    header p {
-      color: #666;
-      font-size: 0.9rem;
-    }
-    h2 {
-      color: var(--text);
-      font-size: 1.4rem;
-      margin: 30px 0 15px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--primary);
-    }
-    h3 {
-      font-size: 1.1rem;
-      margin: 20px 0 10px;
-    }
-    p {
-      margin-bottom: 15px;
-    }
-    ul, ol {
-      margin: 15px 0;
-      padding-left: 25px;
-    }
-    li {
-      margin-bottom: 8px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-    }
-    th, td {
-      padding: 12px;
-      text-align: left;
-      border: 1px solid var(--border);
-    }
-    th {
-      background: #f9fafb;
-      font-weight: 600;
-    }
-    .highlight {
-      background: #f0f4ff;
-      padding: 15px;
-      border-radius: 8px;
-      border-left: 4px solid var(--primary);
-      margin: 20px 0;
-    }
-    .highlight strong {
-      color: var(--primary);
-    }
-    footer {
-      margin-top: 50px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: #666;
-      font-size: 0.85rem;
-    }
-    a {
-      color: var(--primary);
-    }
-    code {
-      background: #f3f4f6;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.9em;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Privacy Policy</h1>
-    <p>Sugar Tracker - UK Grocers Chrome Extension</p>
-    <p><em>Last Updated: August 1, 2026</em></p>
-  </header>
-
-  <main>
-    <section>
-      <h3>Recent updates</h3>
-      <ul>
-        <li><strong>2026-05-09 (v1.11.0):</strong> Manifest gains the <code>alarms</code> permission. The alarm only schedules a daily <em>local</em> maintenance sweep (prunes stale selector-health and diagnostics-ring entries). No new data is collected, transmitted, or shared. v1.7.0&ndash;v1.10.0 shipped security hardening (sender-trust on the page-fetch bridge, post-redirect URL re-validation, per-window token bucket) but introduced no new data surfaces.</li>
-        <li><strong>2026-05-06 (v1.6.0):</strong> No new local-storage surfaces; clarification of existing diagnostics-ring privacy contract. Tooltip "Report wrong data" link now functional.</li>
-        <li><strong>2026-05-06 (v1.5.0):</strong> Privacy-policy URL strip centralized at the diagnostics-ring boundary so origin+pathname is the only URL shape ever recorded. Cross-tab cache merge now structurally validated.</li>
-        <li><strong>2026-04-2x (v1.4.x):</strong> Added latency histogram (per-bucket scan→first-badge counts), service-worker startup counter, and per-site selector-health telemetry — all stored locally; never transmitted.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Overview</h2>
-      <p>Sugar Tracker - UK Grocers ("the Extension") is a browser extension that displays nutritional sugar, salt, saturates, and calories content information on UK grocery websites. This privacy policy explains how we handle your data.</p>
-    </section>
-
-    <section>
-      <h2>Data Collection</h2>
-      <div class="highlight">
-        <strong>We do not collect any personal data.</strong>
-        <p style="margin-bottom:0;margin-top:10px;">The Extension operates entirely within your browser and does not transmit any information to external servers owned or operated by us.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy policy | Sugar Tracker</title>
+    <meta
+      name="description"
+      content="What Sugar Tracker reads on grocery pages, what stays on your device and when your browser contacts a retailer or Google."
+    />
+    <link rel="canonical" href="https://x0x888.github.io/Sugar-Tracker/privacy.html" />
+    <link rel="icon" type="image/png" href="icons/icon32.png" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="brand" href="index.html" aria-label="Sugar Tracker home"
+          ><img src="icons/icon128.png" width="36" height="36" alt="" /><span
+            >Sugar Tracker</span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a><a href="privacy.html" aria-current="page">Privacy</a
+          ><a href="terms.html">Terms</a>
+        </nav>
+        <a
+          class="store-nav"
+          href="https://chromewebstore.google.com/detail/sugar-tracker-uk-grocers/dgdjdfmibjnmdnlklhcmjbeacaeofggl"
+          >Chrome Web Store <span aria-hidden="true" class="arrow">↗</span></a
+        >
       </div>
-    </section>
-
-    <section>
-      <h2>Data Storage</h2>
-      <p>The Extension stores the following data in Chrome's built-in storage APIs on your device:</p>
-      <ol>
-        <li><strong>Cached Nutrition Data:</strong> Nutrition values (sugar, salt, saturates, calories) for products you've viewed, stored in <code>chrome.storage.local</code> to improve performance and reduce repeated page loads. Each entry carries a small schema-version stamp so a future update can discard incompatible shapes cleanly.</li>
-        <li><strong>User Preferences:</strong> Your settings such as whether the extension is enabled, which nutrients to display, and your chosen colour theme, stored in <code>chrome.storage.sync</code>.</li>
-        <li><strong>Technical Diagnostics:</strong> A small, capped ring buffer of the most recent extension errors and rate-limit events (origin and pathname only &mdash; no query strings, no cookies, no personal content), stored in <code>chrome.storage.local</code> under a dedicated key. This is what the &ldquo;Copy Diagnostics&rdquo; button in the popup footer exports for you to paste into a bug report. The ring never transmits on its own.</li>
-        <li><strong>Selector-Health Telemetry:</strong> A per-site tally of which CSS selector matched each product container, stored locally so the popup can show a &ldquo;Needs review&rdquo; chip when a grocer's page layout drifts. No product URLs or content are stored with this.</li>
-        <li><strong>Viewed-Product Record:</strong> A list of identifiers for products you have already seen on the supported grocers, stored in <code>chrome.storage.local</code> and capped at 5,000 entries (oldest dropped first). Each identifier is the retailer's own product code where the page exposes one, otherwise a normalised product name, otherwise the product page's URL with any query string and fragment stripped. The extension uses it only to tell a product you have seen before from one you have not, so first-seen badge animations do not replay on every visit. It records <em>which</em> products, not when, how often, or in what order, and it never leaves your device.</li>
-      </ol>
-      <p>This data:</p>
-      <ul>
-        <li>Never leaves your device unless you explicitly copy and share diagnostics</li>
-        <li>Is not shared with any third parties</li>
-        <li>Can be cleared by removing the extension or clearing the extension's local and sync storage</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Website Access</h2>
-      <p>The Extension requires access to the following websites to function:</p>
-      <ul>
-        <li>waitrose.com</li>
-        <li>ocado.com</li>
-        <li>sainsburys.co.uk</li>
-        <li>tesco.com</li>
-        <li>asda.com</li>
-        <li>morrisons.com</li>
-        <li>coop.co.uk</li>
-        <li>iceland.co.uk</li>
-      </ul>
-      <p>This access is used solely to:</p>
-      <ul>
-        <li>Read nutrition information from product pages</li>
-        <li>Display sugar, salt, saturates, and calorie badges on product images</li>
-      </ul>
-      <p>The Extension does <strong>not</strong>:</p>
-      <ul>
-        <li>See or record your browsing anywhere outside the eight grocery domains listed above &mdash; it has no access to any other site, so no other page you visit can be observed or stored</li>
-        <li>Collect personal information &mdash; no name, email address, postal address, account, or payment details</li>
-        <li>Transmit your shopping activity anywhere. The viewed-product record and nutrition cache described under Data Storage are written to your device and stay there; they are never uploaded to us or shared with any third party</li>
-        <li>Build a profile of you, infer anything about your health, or use the viewed-product record for any purpose other than telling a product you have already seen from a new one</li>
-        <li>Access any data outside of these specific grocery websites</li>
-      </ul>
-      <p>
-        For the same reason, the Extension's Chrome Web Store listing declares the
-        <strong>Website content</strong> and <strong>Web history</strong> data categories. Google
-        requires disclosure of data an extension handles &ldquo;even when data is processed or
-        stored locally on a user's device and is not transmitted to external servers or third
-        parties&rdquo;. Reading nutrition text from a retailer's page is website content, and the
-        bounded viewed-product record is a local record of grocery product pages you have opened.
-        Both stay on your device. The declaration describes what the Extension reads and stores; this
-        policy describes what happens to it afterwards, which is nothing beyond your own browser.
-      </p>
-    </section>
-
-    <section>
-      <h2>Third-Party Services</h2>
-      <p>The Extension does not use any third-party analytics, tracking, or advertising services.</p>
-    </section>
-
-    <section>
-      <h2>Data Requests to Grocery Websites</h2>
-      <p>When you browse grocery websites with the Extension enabled, it may make requests to those websites' pages or APIs to retrieve nutrition information. These requests:</p>
-      <ul>
-        <li>Are made directly from your browser and extension service worker</li>
-        <li>Do not pass through our servers</li>
-        <li>Are subject to the respective grocery website's privacy policy</li>
-      </ul>
-      <h3>Authenticated API Requests (Ocado, Sainsbury's)</h3>
-      <p>Some retailers (currently Ocado and Sainsbury's) only expose complete nutrition data through JSON APIs that require an authenticated session. When the Extension cannot read nutrition values from the visible HTML, it falls back to these APIs and sends the retailer's own session cookies with the request &mdash; the same cookies your browser already sends when you navigate the site normally. Specifically:</p>
-      <ul>
-        <li>These requests are always <strong>GET</strong> (read-only). The Extension never writes cart data, submits orders, or modifies your account.</li>
-        <li>Requests are only issued while you are actively browsing a supported grocer tab. Session cookies never leave the original retailer's origin.</li>
-        <li>No cookies, session identifiers, or request bodies are ever sent to any third party or to servers we operate &mdash; there are no such servers.</li>
-        <li>If you do not want authenticated fallback requests, you can either disable the Extension for a specific site via the popup, or sign out of Ocado / Sainsbury's before shopping &mdash; badges will still appear from the page HTML where possible.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Permissions Explained</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Permission</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>storage</code></td>
-            <td>Store cached nutrition data locally and save extension settings in Chrome storage</td>
-          </tr>
-          <tr>
-            <td><code>alarms</code></td>
-            <td>Schedule a daily background sweep that prunes stale selector-health and diagnostics-ring entries from local storage. The alarm runs only on your device and never communicates externally.</td>
-          </tr>
-          <tr>
-            <td>Host permissions</td>
-            <td>Access the 8 supported grocery domains to read and display nutrition data</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>Children's Privacy</h2>
-      <p>The Extension does not knowingly collect any information from children under 13 years of age.</p>
-    </section>
-
-    <section>
-      <h2>Changes to This Policy</h2>
-      <p>We may update this privacy policy from time to time. Any changes will be reflected in the "Last Updated" date at the top of this policy.</p>
-    </section>
-
-    <section>
-      <h2>Your Rights</h2>
-      <p>Since we do not collect any personal data, there is no personal data to access, modify, or delete. You can remove all locally stored data by:</p>
-      <ol>
-        <li>Clearing the extension's local and sync storage</li>
-        <li>Uninstalling the extension</li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <p>If you have questions about this privacy policy, please use our <a href="https://docs.google.com/forms/d/e/1FAIpQLSff82gLoTJrVhm2ioEDwMmPZ-krj229BQ6OyrHnVOjeTzybow/viewform" target="_blank" rel="noopener noreferrer">feedback form</a>.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>Your privacy is important to us. This extension processes all data locally in your browser with zero external data transmission.</p>
-    <p>&copy; 2026 Sugar Tracker Extension</p>
-    <div class="nav-links" style="margin-top: 15px;">
-      <a href="privacy.html">Privacy Policy</a> ·
-      <a href="terms.html">Terms of Service</a>
-    </div>
-  </footer>
-</body>
+    </header>
+    <main id="main">
+      <div class="legal-head">
+        <div class="wrap">
+          <p class="eyebrow">Sugar Tracker</p>
+          <h1>Privacy policy</h1>
+          <p class="intro">
+            What Sugar Tracker reads on grocery pages, what stays on your device and when your
+            browser contacts a retailer or Google.
+          </p>
+          <p class="legal-date">Last updated 1 December 2026</p>
+        </div>
+      </div>
+      <div class="wrap legal-layout">
+        <nav class="contents" aria-label="On this page">
+          <p>On this page</p>
+          <ul>
+            <li><a href="#site-access">Site access</a></li>
+            <li><a href="#storage">Data stored in Chrome</a></li>
+            <li><a href="#retailer-requests">Retailer requests</a></li>
+            <li><a href="#permissions">Permissions</a></li>
+            <li><a href="#sharing">Sharing and hosting</a></li>
+            <li><a href="#choices">Your choices</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="legal-body">
+          <section id="site-access">
+            <h2>What Sugar Tracker reads</h2>
+            <p>
+              Sugar Tracker reads retailer-published product information to display and compare
+              nutrition values while you shop. This includes product names and identifiers,
+              nutrition tables, serving sizes, and ingredient text used to identify listed
+              sweeteners. The extension has no account, advertising or analytics service. The
+              developer does not receive your nutrition cache, comparisons or diagnostics.
+            </p>
+            <p>
+              The automatic sites are Waitrose, Ocado, Sainsbury’s, Tesco, ASDA, Morrisons, Co-op
+              and Iceland. Version 1.1.0 runs on its built-in UK grocers. Version 1.18 also lets you
+              use <strong>Enable on this site</strong> on another HTTPS food shop to grant access to
+              that origin, or <strong>Scan this page once</strong> to inspect the active tab. You
+              choose which additional sites it can read.
+            </p>
+          </section>
+          <section id="storage">
+            <h2>Information stored in Chrome</h2>
+            <ul>
+              <li>
+                <strong>Nutrition cache.</strong> Product identifiers, names, retailer links or
+                paths and nutrition values can identify products you have viewed. The cache also
+                records the basis for a value, its age and detected sweeteners where available.
+                Sugar Tracker uses the cache for faster badges and offline address-bar lookup.
+                Cached nutrition results expire after 14 days. Records of unsuccessful lookups
+                expire within two hours. Daily maintenance clears expired entries.
+              </li>
+              <li>
+                <strong>Compare Tray.</strong> Chrome stores up to four products you pin, including
+                their nutrition figures, locally until you remove them or clear the extension’s
+                data.
+              </li>
+              <li>
+                <strong>Preferences and enabled sites.</strong> The enabled nutrients, Health Mode,
+                custom cutoffs, display options, colour theme, disabled sites and custom-site list
+                are saved using <code>chrome.storage.sync</code>. If you enable Chrome Sync, Chrome
+                may send these settings to Google to synchronise them across your signed-in
+                browsers. When sync storage is unavailable, Sugar Tracker can save preferences
+                locally. Product nutrition, pinned comparisons and diagnostics use local storage.
+              </li>
+              <li>
+                <strong>Diagnostics and site health.</strong> A local log keeps up to 50 recent
+                errors and rate-limit events for up to 30 days. A record can include the retailer
+                origin and pathname. It excludes URL query strings and cookies. Local layout-match
+                counts, site status and scan-time summaries help identify when a retailer changes
+                its pages. Layout-match records expire after 14 days.
+              </li>
+              <li>
+                <strong>Interface and session state.</strong> Local flags remember dismissals,
+                update notices and feature availability. Short-lived session counters track request
+                cooldowns and service-worker starts. Chrome clears the session counters when the
+                browser session ends.
+              </li>
+            </ul>
+            <p>
+              The version 1.18 store disclosure identifies <strong>Website content</strong>. The
+              extension does not maintain a chronological browsing-history log or request Chrome’s
+              history permission. Upgrading removes any older viewed-product record the extension
+              finds.
+            </p>
+          </section>
+          <section id="retailer-requests">
+            <h2>Requests to retailers</h2>
+            <p>
+              When a listing lacks a value, the extension may make a read-only request directly to
+              the product page or product API of the retailer you are browsing. The retailer sees
+              the request and handles it under its own privacy policy.
+            </p>
+            <p>
+              On the built-in grocers, a fallback request can include the retailer’s own session
+              cookies where the retailer needs them to show product information. These cookies stay
+              within that retailer’s origin. On other sites you enable or scan, product lookups omit
+              credentials. Sugar Tracker does not place orders, change your cart or read your
+              payment details.
+            </p>
+          </section>
+          <section id="permissions">
+            <h2>Permissions and shortcuts</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Chrome capability</th>
+                  <th scope="col">Why Sugar Tracker uses it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Storage</td>
+                  <td>
+                    Save nutrition data and comparisons locally and remember preferences as
+                    described above.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Alarms</td>
+                  <td>Run daily maintenance on the local cache and diagnostics.</td>
+                </tr>
+                <tr>
+                  <td>Active tab</td>
+                  <td>Scan the current shopping tab when you ask for a one-time scan.</td>
+                </tr>
+                <tr>
+                  <td>Scripting</td>
+                  <td>
+                    Load bundled badge code and styles on a site you enable or scan, and attach them
+                    to open built-in grocer tabs on install or update. The helper for authenticated
+                    retailer requests runs only on the built-in grocers.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Context menus</td>
+                  <td>Offer a one-time page scan and a shortcut to the Side Panel.</td>
+                </tr>
+                <tr>
+                  <td>Side Panel</td>
+                  <td>Display the aisle, filters and Compare Tray alongside the shop.</td>
+                </tr>
+                <tr>
+                  <td>Built-in host permissions</td>
+                  <td>
+                    Read product information and display badges automatically on the eight UK
+                    grocers.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Optional HTTPS host permissions</td>
+                  <td>Remember access to a specific shop when you enable it.</td>
+                </tr>
+                <tr>
+                  <td>Address-bar keyword <code>st</code></td>
+                  <td>
+                    Look up cached product suggestions locally as you type. Choosing a retailer page
+                    opens that site in Chrome.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section id="sharing">
+            <h2>Sharing and website visits</h2>
+            <p>
+              Sugar Tracker does not sell user data or use third-party tracking or advertising.
+              <strong>Copy diagnostics</strong>, <strong>Report wrong data</strong>,
+              <strong>Copy summary</strong> and CSV export let you copy or save information. If you
+              paste a report into a feedback form or a public issue, the recipient receives what you
+              choose to send.
+            </p>
+            <p>
+              GitHub Pages hosts this website. GitHub records visitors’ IP addresses for security.
+              The website serves its fonts and images from the same site. The Chrome Web Store,
+              Google Forms and GitHub handle visits to their own pages under their respective
+              policies.
+              <a
+                href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"
+                >GitHub Pages data collection</a
+              >
+            </p>
+            <p>
+              Sugar Tracker’s use and transfer of information received from Google APIs complies
+              with the Chrome Web Store User Data Policy, including the Limited Use requirements.
+              <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use"
+                >Chrome Web Store Limited Use policy</a
+              >
+            </p>
+          </section>
+          <section id="choices">
+            <h2>Your choices</h2>
+            <ul>
+              <li>
+                Use <strong>Clear cache</strong> in the popup to remove cached nutrition
+                information. Remove individual products from the Compare Tray to clear those
+                comparisons.
+              </li>
+              <li>
+                Disable or revoke a custom site through the extension or Chrome’s site-access
+                settings. Revocation clears that site’s cached products.
+              </li>
+              <li>
+                Manage Chrome Sync in Chrome settings. Uninstalling Sugar Tracker removes the
+                extension’s local storage from that installation.
+              </li>
+              <li>
+                Use the extension’s feedback link if you want to share a diagnostic report. You can
+                inspect the copied text first.
+              </li>
+            </ul>
+          </section>
+          <section id="contact">
+            <h2>Contact and policy updates</h2>
+            <p>
+              Sugar Tracker does not knowingly collect personal information from children under 13.
+              We update the date at the top of this policy when our practices change. For questions
+              about the extension or this policy, use the
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSff82gLoTJrVhm2ioEDwMmPZ-krj229BQ6OyrHnVOjeTzybow/viewform"
+                >feedback form</a
+              >.
+            </p>
+          </section>
+          <details>
+            <summary>Earlier changes to the policy</summary>
+            <ul>
+              <li>
+                <strong>2026-11-30 (v1.18.0):</strong> Documented the local-only side-by-side
+                Compare Tray (<code>sugarTrackerCompareTray</code>, max 4 items), local settings
+                fallback (<code>sugarTrackerSettingsFallback</code>), offline Chrome address-bar
+                lookup (<code>st</code> omnibox keyword reading local cache only), daily
+                expired-cache pruning in the local <code>alarms</code> sweep, per-site cache purge
+                when revoking a custom store, and updated <code>scripting</code> &amp;
+                <code>contextMenus</code> descriptions. The version 1.18.0 store declaration covers
+                <strong>Website content</strong> only on the Chrome Web Store.
+              </li>
+              <li>
+                <strong>2026-11-29:</strong> Added optional per-site activation
+                (<code>optional_host_permissions</code>, <code>activeTab</code>,
+                <code>scripting</code>, <code>contextMenus</code>) and Chrome Side Panel support
+                (<code>sidePanel</code>) so you can enable Sugar Tracker on any HTTPS grocery or
+                food store worldwide or trigger a one-time scan from the right-click menu. Built-in
+                automatic host access remains strictly scoped to the 8 UK grocers; no other site is
+                ever accessed unless you explicitly enable it or run a one-time scan. The version
+                1.18.0 store declaration covers <strong>Website content</strong> only on the Chrome
+                Web Store.
+              </li>
+              <li>
+                <strong>2026-11-28:</strong> Removed the unused local Viewed-Product Record
+                (<code>sugarTrackerViewedProducts</code>) and added automatic cleanup of any legacy
+                key from upgraded profiles. The Chrome Web Store listing now declares
+                <strong>Website content</strong> only (no <strong>Web history</strong>).
+              </li>
+              <li>
+                <strong>2026-08-01:</strong> Documented the bounded local Viewed-Product Record
+                (5,000-entry cap) and aligned this policy with the Chrome Web Store data
+                declarations.
+              </li>
+              <li>
+                <strong>2026-05-12 (v1.15.0–v1.17.0):</strong> Added Iceland
+                (<code>iceland.co.uk</code>) back as the eighth supported grocer, reading nutrition
+                from inline product JSON state. No new data transmission surfaces.
+              </li>
+              <li>
+                <strong>2026-05-09 (v1.11.0):</strong> Added the <code>alarms</code> permission for
+                a daily <em>local</em> maintenance sweep that prunes stale selector-health and
+                diagnostics-ring entries.
+              </li>
+              <li>
+                <strong>2026-05-06 (v1.5.0–v1.6.0):</strong> Centralised URL stripping at the
+                diagnostics-ring boundary (origin and pathname only) and added structural validation
+                to cross-tab cache merges.
+              </li>
+              <li>
+                <strong>2026-04 (v1.4.x):</strong> Added local-only latency histogram,
+                service-worker startup counter, and per-site selector-health telemetry.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html" aria-label="Sugar Tracker home"
+          ><img src="icons/icon128.png" width="36" height="36" alt="" /><span
+            >Sugar Tracker</span
+          ></a
+        >
+        <nav aria-label="Footer">
+          <a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a
+          ><a href="https://github.com/X0x888/Sugar-Tracker/blob/main/RELEASE-NOTES.md"
+            >Release notes</a
+          ><a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSff82gLoTJrVhm2ioEDwMmPZ-krj229BQ6OyrHnVOjeTzybow/viewform"
+            >Feedback</a
+          >
+        </nav>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -1,338 +1,558 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sugar Tracker — UK grocery nutrition badges</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sugar Tracker | Nutrition badges for grocery shopping</title>
     <meta
       name="description"
-      content="Sugar Tracker is a Chrome extension that overlays UK FSA traffic-light nutrition badges on Tesco, Sainsbury's, ASDA, Waitrose, Ocado, Morrisons, Co-op, and Iceland. No sign-up, no analytics, privacy-first."
+      content="See sugar and salt as you shop online. Explore the version 1.18 guide to four nutrients, eight UK grocers and optional access to other grocery stores."
     />
-    <link rel="icon" href="icons/icon32.png" type="image/png" />
-    <style>
-      :root {
-        --periwinkle: #5b6abf;
-        --periwinkle-deep: #4f5db3;
-        --periwinkle-light: #94abf2;
-        --text-primary: #374151;
-        --text-secondary: #4b5563;
-        --text-tertiary: #6b7280;
-        --surface-card: #ffffff;
-        --surface-body: #f7f8fa;
-        --border-soft: #eef0f3;
-        --okabe-low: #0072b2;
-        --okabe-medium: #e69f00;
-        --okabe-high: #d55e00;
+    <link rel="canonical" href="https://x0x888.github.io/Sugar-Tracker/" />
+    <link rel="icon" type="image/png" href="icons/icon32.png" />
+    <link rel="stylesheet" href="site.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sugar Tracker | Nutrition badges for grocery shopping" />
+    <meta
+      property="og:description"
+      content="See sugar and salt as you shop online. Explore the version 1.18 guide to four nutrients, eight UK grocers and optional access to other grocery stores."
+    />
+    <meta property="og:url" content="https://x0x888.github.io/Sugar-Tracker/" />
+    <meta
+      property="og:image"
+      content="https://x0x888.github.io/Sugar-Tracker/screenshots/og-card-1200x630.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Sugar Tracker nutrition badge and aisle comparison preview"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Sugar Tracker",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Desktop with Google Chrome",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "GBP"
+        },
+        "url": "https://x0x888.github.io/Sugar-Tracker/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/sugar-tracker-uk-grocers/dgdjdfmibjnmdnlklhcmjbeacaeofggl",
+        "description": "Nutrition badges on product pages and grocery listings."
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-          'Helvetica Neue', Arial, sans-serif;
-        line-height: 1.6;
-        color: var(--text-primary);
-        background: var(--surface-body);
-      }
-      .hero {
-        background: linear-gradient(135deg, var(--periwinkle) 0%, var(--periwinkle-deep) 100%);
-        color: #ffffff;
-        padding: 64px 24px 56px;
-        text-align: center;
-      }
-      .hero img {
-        width: 64px;
-        height: 64px;
-        margin-bottom: 20px;
-      }
-      .hero h1 {
-        font-size: 40px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        margin-bottom: 12px;
-      }
-      .hero p {
-        font-size: 17px;
-        opacity: 0.92;
-        max-width: 560px;
-        margin: 0 auto;
-      }
-      .install-row {
-        display: flex;
-        gap: 14px;
-        justify-content: center;
-        margin-top: 28px;
-        flex-wrap: wrap;
-      }
-      .install-cta {
-        display: inline-block;
-        background: #ffffff;
-        color: var(--periwinkle-deep);
-        padding: 12px 22px;
-        border-radius: 8px;
-        font-weight: 600;
-        text-decoration: none;
-        transition: transform 120ms ease, box-shadow 120ms ease;
-        box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.2);
-      }
-      .install-cta:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 10px 18px -6px rgba(0, 0, 0, 0.25);
-      }
-      .install-cta-secondary {
-        background: transparent;
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-      }
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 56px 24px;
-      }
-      .section {
-        background: var(--surface-card);
-        border-radius: 14px;
-        padding: 28px 32px;
-        margin-bottom: 24px;
-        box-shadow: 0 8px 16px -10px rgba(79, 93, 179, 0.12);
-      }
-      .section h2 {
-        font-size: 21px;
-        font-weight: 600;
-        color: var(--text-primary);
-        margin-bottom: 12px;
-      }
-      .section p,
-      .section li {
-        color: var(--text-secondary);
-        font-size: 15px;
-      }
-      .section ul,
-      .section ol {
-        padding-left: 22px;
-      }
-      .section li {
-        margin-bottom: 8px;
-      }
-      .grocer-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 8px;
-        margin-top: 16px;
-      }
-      .grocer-chip {
-        background: #eef0fb;
-        color: var(--periwinkle-deep);
-        padding: 8px 12px;
-        border-radius: 6px;
-        font-weight: 600;
-        font-size: 13px;
-        text-align: center;
-        letter-spacing: 0.02em;
-      }
-      .levels {
-        display: flex;
-        gap: 12px;
-        margin-top: 16px;
-        flex-wrap: wrap;
-      }
-      .level {
-        flex: 1;
-        min-width: 150px;
-        padding: 14px;
-        border-radius: 8px;
-        border-left: 4px solid;
-      }
-      .level-low {
-        background: rgba(0, 114, 178, 0.08);
-        border-left-color: var(--okabe-low);
-      }
-      .level-medium {
-        background: rgba(230, 159, 0, 0.1);
-        border-left-color: var(--okabe-medium);
-      }
-      .level-high {
-        background: rgba(213, 94, 0, 0.1);
-        border-left-color: var(--okabe-high);
-      }
-      .level strong {
-        display: block;
-        font-size: 14px;
-        margin-bottom: 4px;
-        color: var(--text-primary);
-      }
-      .level small {
-        font-size: 13px;
-        color: var(--text-tertiary);
-      }
-      footer {
-        text-align: center;
-        padding: 32px 24px;
-        color: var(--text-tertiary);
-        font-size: 14px;
-      }
-      footer a {
-        color: var(--periwinkle-deep);
-        text-decoration: none;
-        margin: 0 6px;
-      }
-      footer a:hover {
-        text-decoration: underline;
-      }
-      @media (max-width: 480px) {
-        .hero h1 {
-          font-size: 30px;
-        }
-        .section {
-          padding: 24px 22px;
-        }
-      }
-    </style>
+    </script>
   </head>
   <body>
-    <section class="hero">
-      <img src="icons/icon128.png" alt="Sugar Tracker icon" />
-      <h1>Sugar Tracker</h1>
-      <p>
-        Privacy-first nutrition badges on every UK grocery product page. UK FSA traffic-light
-        thresholds, Okabe-Ito colourblind-safe palette, no sign-up.
-      </p>
-      <div class="install-row">
-        <a
-          class="install-cta"
-          href="https://chrome.google.com/webstore/detail/sugar-tracker/lemmcomgfddgkikecahgmboapjfeofpb"
-          rel="noopener noreferrer"
-          >Install for Chrome</a
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="brand" href="index.html" aria-label="Sugar Tracker home"
+          ><img src="icons/icon128.png" width="36" height="36" alt="" /><span
+            >Sugar Tracker</span
+          ></a
         >
+        <nav aria-label="Main navigation">
+          <a href="#badge-guide">Badge guide</a><a href="#stores">Store coverage</a
+          ><a href="privacy.html">Privacy</a>
+        </nav>
         <a
-          class="install-cta install-cta-secondary"
-          href="https://github.com/X0x888/Sugar-Tracker/issues"
-          rel="noopener noreferrer"
-          >Report an issue</a
+          class="store-nav"
+          href="https://chromewebstore.google.com/detail/sugar-tracker-uk-grocers/dgdjdfmibjnmdnlklhcmjbeacaeofggl"
+          >Chrome Web Store <span aria-hidden="true" class="arrow">↗</span></a
         >
       </div>
-    </section>
-
-    <main>
-      <section class="section">
-        <h2>Eight UK grocers, one badge system</h2>
-        <p>
-          Sugar Tracker overlays a small badge on each product on the listing and detail pages of:
-        </p>
-        <div class="grocer-grid">
-          <span class="grocer-chip">Tesco</span>
-          <span class="grocer-chip">Sainsbury&rsquo;s</span>
-          <span class="grocer-chip">ASDA</span>
-          <span class="grocer-chip">Waitrose</span>
-          <span class="grocer-chip">Ocado</span>
-          <span class="grocer-chip">Morrisons</span>
-          <span class="grocer-chip">Co-op</span>
-          <span class="grocer-chip">Iceland</span>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="dot" aria-hidden="true"></span> Grocery nutrition for Chrome
+            </p>
+            <h1 id="hero-title">Know what’s in <em>your basket.</em></h1>
+            <p class="lede">
+              See sugar and salt as you shop online. Sugar Tracker puts nutrition badges beside the
+              products you’re choosing between.
+            </p>
+            <div class="actions">
+              <a
+                class="button primary"
+                href="https://chromewebstore.google.com/detail/sugar-tracker-uk-grocers/dgdjdfmibjnmdnlklhcmjbeacaeofggl"
+                >View in Chrome Web Store <span aria-hidden="true" class="arrow">↗</span></a
+              ><a class="text-link" href="#badge-guide"
+                >Try a badge <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <p class="hero-note">Free to use <span aria-hidden="true">·</span> No account or ads</p>
+          </div>
+          <figure class="hero-photo">
+            <img
+              src="assets/rolled-oats.webp"
+              width="980"
+              height="1225"
+              fetchpriority="high"
+              alt="A paper pouch of rolled oats beside a bowl of oats."
+            />
+            <figcaption class="photo-label">
+              <div>
+                <span class="caption-kicker">Example badge</span><strong>Rolled oats</strong>
+              </div>
+              <span class="badge low"><b>L</b> 1.1 g sugar</span><small>per 100 g</small>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="stores" class="coverage" aria-labelledby="coverage-title">
+          <div class="coverage-heading">
+            <h2 id="coverage-title">Built into eight UK grocers</h2>
+            <p>Badges appear where the retailer provides nutrition information.</p>
+          </div>
+          <ul class="grocers">
+            <li>Tesco</li>
+            <li>Sainsbury’s</li>
+            <li>ASDA</li>
+            <li>Waitrose</li>
+            <li>Ocado</li>
+            <li>Morrisons</li>
+            <li>Co-op</li>
+            <li>Iceland</li>
+          </ul>
+          <p class="coverage-more">
+            <strong>Shopping elsewhere?</strong> In version 1.18, open the extension on an HTTPS
+            food shop to enable that site or scan the page once. You can revoke access from the
+            popup.
+          </p>
+        </section>
+        <section id="badge-guide" class="guide section-space" aria-labelledby="guide-title">
+          <div class="section-intro">
+            <p class="eyebrow">Badge guide</p>
+            <h2 id="guide-title">Read the shelf <em>at a glance.</em></h2>
+            <p>
+              Each badge gives a value and a letter. Compare the same quantity across products, even
+              when their pack sizes differ.
+            </p>
+          </div>
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>Compare three breakfasts</h3>
+              <p>Choose an example to see its sugar band.</p>
+              <fieldset class="switcher samples">
+                <legend class="visually-hidden">Example breakfast</legend>
+                <input
+                  class="choice"
+                  type="radio"
+                  name="sample"
+                  id="sample-oats"
+                  aria-label="Rolled oats, 1.1 grams of sugar per 100 grams, low"
+                  checked
+                />
+                <label for="sample-oats" id="sample-oats-label">Rolled oats</label>
+                <div class="choice-panel" role="group" aria-labelledby="sample-oats-label">
+                  <div class="example-result">
+                    <div>
+                      <p class="result-caption">Sugar per 100 g</p>
+                      <p class="result-value">1.1<small> g</small></p>
+                    </div>
+                    <span class="badge low"><b>L</b> Low</span>
+                  </div>
+                  <p class="range-note">
+                    Foods with 5 g of sugar or less per 100 g are in the low band.
+                  </p>
+                </div>
+                <input
+                  class="choice"
+                  type="radio"
+                  name="sample"
+                  id="sample-granola"
+                  aria-label="Honey granola, 12.5 grams of sugar per 100 grams, medium"
+                />
+                <label for="sample-granola" id="sample-granola-label">Honey granola</label>
+                <div class="choice-panel" role="group" aria-labelledby="sample-granola-label">
+                  <div class="example-result">
+                    <div>
+                      <p class="result-caption">Sugar per 100 g</p>
+                      <p class="result-value">12.5<small> g</small></p>
+                    </div>
+                    <span class="badge medium"><b>M</b> Medium</span>
+                  </div>
+                  <p class="range-note">
+                    For foods, the medium band is above 5 g and up to 22.5 g of sugar per 100 g.
+                  </p>
+                </div>
+                <input
+                  class="choice"
+                  type="radio"
+                  name="sample"
+                  id="sample-flakes"
+                  aria-label="Frosted flakes, 28.0 grams of sugar per 100 grams, high"
+                />
+                <label for="sample-flakes" id="sample-flakes-label">Frosted flakes</label>
+                <div class="choice-panel" role="group" aria-labelledby="sample-flakes-label">
+                  <div class="example-result">
+                    <div>
+                      <p class="result-caption">Sugar per 100 g</p>
+                      <p class="result-value">28.0<small> g</small></p>
+                    </div>
+                    <span class="badge high"><b>H</b> High</span>
+                  </div>
+                  <p class="range-note">
+                    Foods with more than 22.5 g of sugar per 100 g are in the high band.
+                  </p>
+                </div>
+              </fieldset>
+            </article>
+            <article class="guide-card">
+              <h3>Where the bands change</h3>
+              <p>Standard mode uses different cutoffs for food and drinks.</p>
+              <fieldset class="switcher thresholds">
+                <legend class="visually-hidden">Threshold basis</legend>
+                <input class="choice" type="radio" name="basis" id="basis-food" checked />
+                <label for="basis-food" id="basis-food-label">Food · 100 g</label>
+                <div class="choice-panel" role="group" aria-labelledby="basis-food-label">
+                  <table>
+                    <caption class="visually-hidden">
+                      Food · 100 g nutrition thresholds
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Nutrient</th>
+                        <th scope="col">Low at or below</th>
+                        <th scope="col">High above</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Sugar</th>
+                        <td>5 g</td>
+                        <td>22.5 g</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Salt</th>
+                        <td>0.3 g</td>
+                        <td>1.5 g</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Saturates</th>
+                        <td>1.5 g</td>
+                        <td>5 g</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Calories</th>
+                        <td>40 kcal</td>
+                        <td>275 kcal</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <input class="choice" type="radio" name="basis" id="basis-drinks" />
+                <label for="basis-drinks" id="basis-drinks-label">Drinks · 100 ml</label>
+                <div class="choice-panel" role="group" aria-labelledby="basis-drinks-label">
+                  <table>
+                    <caption class="visually-hidden">
+                      Drinks · 100 ml nutrition thresholds
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Nutrient</th>
+                        <th scope="col">Low at or below</th>
+                        <th scope="col">High above</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Sugar</th>
+                        <td>2.5 g</td>
+                        <td>11.25 g</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Salt</th>
+                        <td>0.3 g</td>
+                        <td>0.75 g</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Saturates</th>
+                        <td>0.75 g</td>
+                        <td>2.5 g</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Calories</th>
+                        <td>20 kcal</td>
+                        <td>70 kcal</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+              <p class="table-note">
+                Values between the cutoffs are medium. Sugar, salt and saturates use UK FSA bands.
+                Calories use a non-FSA composite based on EU, Chilean and Mexican criteria.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+      <section id="tour" class="tour">
+        <div class="wrap">
+          <div class="tour-heading">
+            <div>
+              <p class="eyebrow">Version 1.18 guide</p>
+              <h2>Inside the extension</h2>
+            </div>
+            <p>
+              Explore the features with a sample breakfast aisle. The Chrome Web Store shows the
+              version available to install.
+            </p>
+          </div>
+          <fieldset class="switcher gallery">
+            <legend class="visually-hidden">Product preview</legend>
+            <input class="choice" type="radio" name="view" id="view-aisle" checked />
+            <label for="view-aisle" id="view-aisle-label">Aisle badges</label>
+            <div class="choice-panel" role="group" aria-labelledby="view-aisle-label">
+              <figure>
+                <a
+                  class="preview-image"
+                  href="screenshots/slide-1-aisle-badges.png"
+                  aria-label="Open full-size preview of aisle badges"
+                  ><img
+                    loading="lazy"
+                    decoding="async"
+                    src="screenshots/slide-1-aisle-badges.png"
+                    width="1280"
+                    height="800"
+                    alt="Sugar badges on four example breakfast products, ranging from low in oats to high in frosted flakes."
+                /></a>
+                <figcaption>
+                  <div>
+                    <h3>Compare products in the aisle</h3>
+                    <p>
+                      The letter and colour give the band. The number lets you compare two foods
+                      within the same band.
+                    </p>
+                  </div>
+                  <a
+                    class="full-size"
+                    href="screenshots/slide-1-aisle-badges.png"
+                    aria-label="View aisle badges at full size"
+                    >Full size <span aria-hidden="true" class="arrow">↗</span></a
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <input class="choice" type="radio" name="view" id="view-detail" />
+            <label for="view-detail" id="view-detail-label">Badge details</label>
+            <div class="choice-panel" role="group" aria-labelledby="view-detail-label">
+              <figure>
+                <a
+                  class="preview-image"
+                  href="screenshots/slide-2-tooltip-swaps.png"
+                  aria-label="Open full-size preview of badge details"
+                  ><img
+                    loading="lazy"
+                    decoding="async"
+                    src="screenshots/slide-2-tooltip-swaps.png"
+                    width="1280"
+                    height="800"
+                    alt="An open product tooltip showing sugar per 100 g, its teaspoon equivalent and a lower-sugar option."
+                /></a>
+                <figcaption>
+                  <div>
+                    <h3>Read the figures behind a badge</h3>
+                    <p>
+                      Hover or click for the value, serving basis and a lower option on the page
+                      when one is available.
+                    </p>
+                  </div>
+                  <a
+                    class="full-size"
+                    href="screenshots/slide-2-tooltip-swaps.png"
+                    aria-label="View badge details at full size"
+                    >Full size <span aria-hidden="true" class="arrow">↗</span></a
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <input class="choice" type="radio" name="view" id="view-compare" />
+            <label for="view-compare" id="view-compare-label">Side Panel</label>
+            <div class="choice-panel" role="group" aria-labelledby="view-compare-label">
+              <figure>
+                <a
+                  class="preview-image"
+                  href="screenshots/slide-3-sidepanel-compare.png"
+                  aria-label="Open full-size preview of side panel"
+                  ><img
+                    loading="lazy"
+                    decoding="async"
+                    src="screenshots/slide-3-sidepanel-compare.png"
+                    width="1280"
+                    height="800"
+                    alt="A grocery listing beside the Chrome Side Panel with an aisle distribution and a comparison of three products."
+                /></a>
+                <figcaption>
+                  <div>
+                    <h3>Keep the comparison beside your shop</h3>
+                    <p>
+                      Pin up to four products. The Side Panel keeps their figures together as you
+                      browse.
+                    </p>
+                  </div>
+                  <a
+                    class="full-size"
+                    href="screenshots/slide-3-sidepanel-compare.png"
+                    aria-label="View side panel at full size"
+                    >Full size <span aria-hidden="true" class="arrow">↗</span></a
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <input class="choice" type="radio" name="view" id="view-world" />
+            <label for="view-world" id="view-world-label">Other formats</label>
+            <div class="choice-panel" role="group" aria-labelledby="view-world-label">
+              <figure>
+                <a
+                  class="preview-image"
+                  href="screenshots/slide-4-worldwide-formats.png"
+                  aria-label="Open full-size preview of other formats"
+                  ><img
+                    loading="lazy"
+                    decoding="async"
+                    src="screenshots/slide-4-worldwide-formats.png"
+                    width="1280"
+                    height="800"
+                    alt="A US Nutrition Facts panel and a badge showing a serving value converted to a per-100 g figure."
+                /></a>
+                <figcaption>
+                  <div>
+                    <h3>Put different labels on the same basis</h3>
+                    <p>
+                      Use a published serving weight to compare US or Canadian labels, or convert
+                      energy from kJ to kcal.
+                    </p>
+                  </div>
+                  <a
+                    class="full-size"
+                    href="screenshots/slide-4-worldwide-formats.png"
+                    aria-label="View other formats at full size"
+                    >Full size <span aria-hidden="true" class="arrow">↗</span></a
+                  >
+                </figcaption>
+              </figure>
+            </div>
+            <input class="choice" type="radio" name="view" id="view-modes" />
+            <label for="view-modes" id="view-modes-label">Health Modes</label>
+            <div class="choice-panel" role="group" aria-labelledby="view-modes-label">
+              <figure>
+                <a
+                  class="preview-image"
+                  href="screenshots/slide-5-modes-themes-privacy.png"
+                  aria-label="Open full-size preview of health modes"
+                  ><img
+                    loading="lazy"
+                    decoding="async"
+                    src="screenshots/slide-5-modes-themes-privacy.png"
+                    width="1280"
+                    height="800"
+                    alt="The extension’s dark settings panel with nutrient cutoffs, badge colours and display options."
+                /></a>
+                <figcaption>
+                  <div>
+                    <h3>Choose your own cutoffs</h3>
+                    <p>
+                      Five free modes include reduced-salt, reduced-sugar, reduced-saturates and
+                      custom settings.
+                    </p>
+                  </div>
+                  <a
+                    class="full-size"
+                    href="screenshots/slide-5-modes-themes-privacy.png"
+                    aria-label="View health modes at full size"
+                    >Full size <span aria-hidden="true" class="arrow">↗</span></a
+                  >
+                </figcaption>
+              </figure>
+            </div>
+          </fieldset>
         </div>
       </section>
-
-      <section class="section">
-        <h2>Threshold presets — UK FSA traffic-light by default</h2>
-        <p>
-          Out of the box, sugar, salt, and saturates use the official UK Front-of-Pack
-          thresholds. Health Modes in the popup swap in tighter bands for one nutrient at a
-          time — Reduced-Sodium, Reduced-Sugar, Reduced-Saturates — and the badge, tooltip
-          and Nutrition Guide all follow whichever preset is active. The defaults:
-        </p>
-        <div class="levels">
-          <div class="level level-low">
-            <strong>Low</strong>
-            <small>Sugar &le; 5g, Salt &le; 0.3g, Saturates &le; 1.5g per 100g</small>
-          </div>
-          <div class="level level-medium">
-            <strong>Medium</strong>
-            <small>Between low and high — moderate consumption</small>
-          </div>
-          <div class="level level-high">
-            <strong>High</strong>
-            <small>Sugar &gt; 22.5g, Salt &gt; 1.5g, Saturates &gt; 5g per 100g</small>
-          </div>
-        </div>
-        <p style="margin-top: 16px">
-          Calories use a published composite band (low &le; 40 kcal, high &gt; 275 kcal per 100g);
-          the FSA does not publish a calorie traffic-light.
-        </p>
-      </section>
-
-      <section class="section" id="early-access">
-        <h2>Early access — Reduced-Sugar and Reduced-Saturates</h2>
-        <p>
-          Two Health Modes are built and shipping in the extension but are not yet
-          selectable: <strong>Reduced-Sugar</strong> and <strong>Reduced-Saturates</strong>.
-          They tighten the bands for one nutrient while the other three stay on the FSA
-          defaults, for shoppers actively cutting one thing rather than reading every label.
-        </p>
-        <ul>
-          <li>
-            <strong>Reduced-Sugar</strong> — low &le; 0.5g, high &gt; 5g per 100g.
-            Source: EU Reg 1924/2006 Annex &ldquo;sugars-free&rdquo; plus the UK FSA
-            low/medium boundary.
-          </li>
-          <li>
-            <strong>Reduced-Saturates</strong> — low &le; 0.1g, high &gt; 1.5g per 100g.
-            Source: EU Reg 1924/2006 Annex &ldquo;saturated fat-free&rdquo; plus the UK FSA
-            low/medium boundary.
-          </li>
-        </ul>
-        <p style="margin-top: 16px">
-          Nothing is charged and there is no sign-up. If you want either mode switched on,
-          say so on the
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSff82gLoTJrVhm2ioEDwMmPZ-krj229BQ6OyrHnVOjeTzybow/viewform"
-            rel="noopener noreferrer"
-            >feedback form</a
+      <div class="wrap details-grid section-space">
+        <section id="early-access" aria-labelledby="mode-title">
+          <p class="eyebrow">Health Modes</p>
+          <h2 id="mode-title">Set your own <em>cutoffs.</em></h2>
+          <p>
+            In version 1.18, keep the standard bands, choose Reduced-Sodium, Reduced-Sugar or
+            Reduced-Saturates, or set per-nutrient high cutoffs in Custom mode. All five modes are
+            free.
+          </p>
+          <p>
+            Use the Nutrition Guide in the popup to see which thresholds apply. Always check the
+            pack for dietary decisions.
+          </p>
+        </section>
+        <section aria-labelledby="privacy-title">
+          <p class="eyebrow">Privacy</p>
+          <h2 id="privacy-title">Where your data goes</h2>
+          <p>
+            Your nutrition cache and pinned comparisons stay on your device. When a listing lacks
+            values, Sugar Tracker can request a product page directly from the retailer. Chrome can
+            sync preferences and enabled sites when you turn on Chrome Sync.
+          </p>
+          <a class="text-link" href="privacy.html"
+            >Read the privacy policy <span aria-hidden="true">→</span></a
           >
-          — that is the only route, and the extension itself sends nothing.
-        </p>
+        </section>
+      </div>
+      <section class="support">
+        <div class="wrap support-inner">
+          <div>
+            <h2>Missing a badge?</h2>
+            <p>
+              Some retailers need a store or postcode first. If a product shows nutrition but its
+              badge is missing, send us the product link.
+            </p>
+          </div>
+          <div class="support-links">
+            <a
+              class="button primary"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSff82gLoTJrVhm2ioEDwMmPZ-krj229BQ6OyrHnVOjeTzybow/viewform"
+              >Send feedback <span aria-hidden="true" class="arrow">↗</span></a
+            ><a class="text-link" href="https://github.com/X0x888/Sugar-Tracker/issues"
+              >GitHub issues <span aria-hidden="true" class="arrow">↗</span></a
+            >
+          </div>
+        </div>
       </section>
-
-      <section class="section">
-        <h2>Privacy-first by design</h2>
-        <ul>
-          <li>No sign-up, no account, no external servers.</li>
-          <li>Settings live in <code>chrome.storage.sync</code>; the nutrition cache and a capped record of products you have already seen live in <code>chrome.storage.local</code>. Neither is ever uploaded.</li>
-          <li>No analytics, no telemetry, no third-party SDKs.</li>
-          <li>Diagnostics export is local-only — pasted into a feedback form by the user, never auto-sent.</li>
-        </ul>
-        <p style="margin-top: 16px">
-          Sugar Tracker's use and transfer of information received from Google APIs to any
-          other app will adhere to the
-          <a href="https://developer.chrome.com/docs/webstore/user_data_faq" rel="noopener noreferrer">Chrome Web Store User Data Policy</a>,
-          including the Limited Use requirements. The extension does not transfer user data to
-          any external service; it operates entirely on the local device.
-        </p>
-      </section>
-
-      <section class="section">
-        <h2>Source &amp; support</h2>
+      <div class="wrap limited">
         <p>
-          Sugar Tracker is proprietary and the code repository is private, so the source is
-          not publicly browsable today. Unminified source is supplied to Chrome Web Store
-          reviewers on request, and the privacy claims on this page are verifiable against
-          the extension's declared permissions on its store listing.
+          Sugar Tracker follows the
+          <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use"
+            >Chrome Web Store User Data Policy</a
+          >, including its Limited Use requirements, when using or transferring information received
+          from Google APIs.
         </p>
-        <p style="margin-top: 16px">
-          Bug reports and feature requests are welcome on the
-          <a href="https://github.com/X0x888/Sugar-Tracker/issues" rel="noopener noreferrer"
-            >issue tracker</a
-          >, which is also where the extension's &ldquo;Report this site&rdquo; button sends
-          you.
-        </p>
-      </section>
+      </div>
     </main>
-
-    <footer>
-      <a href="privacy.html">Privacy Policy</a> ·
-      <a href="terms.html">Terms of Service</a> ·
-      <a href="https://github.com/X0x888/Sugar-Tracker">GitHub</a>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html" aria-label="Sugar Tracker home"
+          ><img src="icons/icon128.png" width="36" height="36" alt="" /><span
+            >Sugar Tracker</span
+          ></a
+        >
+        <nav aria-label="Footer">
+          <a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a
+          ><a href="https://github.com/X0x888/Sugar-Tracker/blob/main/RELEASE-NOTES.md"
+            >Release notes</a
+          ><a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSff82gLoTJrVhm2ioEDwMmPZ-krj229BQ6OyrHnVOjeTzybow/viewform"
+            >Feedback</a
+          >
+        </nav>
+      </div>
     </footer>
   </body>
 </html>
